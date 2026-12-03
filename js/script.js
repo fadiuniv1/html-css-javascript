@@ -20,6 +20,16 @@ toggleBtn.addEventListener('click', () => {
 const myForm = document.getElementById('projectForm');
 const displayArea = document.getElementById('formDataOutput');
 
+// Build a line with a bold label without treating user input as HTML.
+function addLine(parent, label, value) {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = label + ":";
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(" " + value));
+    parent.appendChild(p);
+}
+
 // only run form logic if the form exists (so index/gallery don't error)
 if (myForm) {
 
@@ -33,31 +43,13 @@ if (myForm) {
         const experience = document.getElementById('userExperience').value;
         const updates = document.getElementById('userUpdates').checked ? "Yes" : "No";
 
-        // clear old output
-        displayArea.innerHTML = "";
-
-        // create new elements
-        const pName = document.createElement("p");
-        pName.innerHTML = `<strong>Name:</strong> ${name}`;
-
-        const pEmail = document.createElement("p");
-        pEmail.innerHTML = `<strong>Email:</strong> ${email}`;
-
-        const pDate = document.createElement("p");
-        pDate.innerHTML = `<strong>Birthday:</strong> ${date}`;
-
-        const pExperience = document.createElement("p");
-        pExperience.innerHTML = `<strong>Experience:</strong> ${experience} years`;
-
-        const pUpdates = document.createElement("p");
-        pUpdates.innerHTML = `<strong>Newsletter:</strong> ${updates}`;
-
-        // add them to the page
-        displayArea.appendChild(pName);
-        displayArea.appendChild(pEmail);
-        displayArea.appendChild(pDate);
-        displayArea.appendChild(pExperience);
-        displayArea.appendChild(pUpdates);
+        // clear old output and write the submitted values as text, not HTML
+        displayArea.textContent = "";
+        addLine(displayArea, "Name", name);
+        addLine(displayArea, "Email", email);
+        addLine(displayArea, "Birthday", date);
+        addLine(displayArea, "Experience", experience + " years");
+        addLine(displayArea, "Newsletter", updates);
 
         // reset form
         myForm.reset();
